@@ -99,8 +99,7 @@ kbd{display:inline-block;min-width:30px;padding:4px 9px;text-align:center;border
 .vol input{width:200px;accent-color:#ffd166}
 #lids{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 #lids i{position:absolute;left:-5%;width:110%;height:51%;background:#05060f}
-#lidT{top:0;border-radius:0 0 50% 50%/0 0 90px 90px}
-#lidB{bottom:0;border-radius:50% 50% 0 0/90px 90px 0 0}
+#lids svg{display:block;filter:blur(1.6px)}
 #wakeSkip{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:7;pointer-events:none;font-size:13px;opacity:.7;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.35)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes pop{to{opacity:1;transform:none}}
@@ -110,11 +109,56 @@ kbd{display:inline-block;min-width:30px;padding:4px 9px;text-align:center;border
 #muteBtn{border:0;background:none;color:#fff;font-size:19px;line-height:1;cursor:pointer;padding:2px 4px}
 #volRange{width:96px;accent-color:#ffd166}
 #volPct{min-width:42px;text-align:right}
+
+#bkGlow{position:fixed;inset:0;pointer-events:none;z-index:0}
+#bkHearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#bkFront{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.bkh{position:absolute;pointer-events:none;animation:bkRise linear forwards;filter:drop-shadow(0 0 6px rgba(255,120,160,.55))}
+.bkp{position:absolute;pointer-events:none;animation:bkPop 1.2s ease-out forwards}
+@keyframes bkRise{0%{transform:translate(0,0) scale(.6);opacity:0}10%{opacity:1}100%{transform:translate(var(--sx,0px),-112vh) scale(1.15);opacity:0}}
+@keyframes bkPop{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.4);opacity:0}}
+@keyframes bkIn{from{opacity:0}to{opacity:1}}
+@keyframes bkW{from{opacity:0}to{opacity:1}}
+@keyframes bkBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.bk-wrap{position:relative;z-index:2;display:grid;justify-items:center;gap:26px;width:100%;max-height:98vh}
+.book{position:relative;z-index:2;width:min(94vw,880px);cursor:pointer;filter:drop-shadow(0 30px 38px rgba(0,0,0,.6));animation:rise .8s ease both}
+.bk-cover{position:relative;padding:12px 14px 17px;border-radius:10px;background:linear-gradient(135deg,#6e1b2e,#3a0c18 72%);box-shadow:inset 0 0 0 1px rgba(255,214,140,.35),inset 0 2px 6px rgba(255,255,255,.14)}
+.bk-cover::before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,214,140,.28);border-radius:7px;pointer-events:none}
+.bk-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;perspective:2400px;height:min(56vh,460px)}
+.bk-pg,.bk-face{position:relative;overflow:hidden;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .2 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"),linear-gradient(180deg,#fdf4e0,#f4e6c8)}
+.bk-pg{box-shadow:0 1px 0 #efe3c9,0 2px 0 #d6c7a8,0 3px 0 #efe3c9,0 4px 0 #c9b995,0 5px 0 #e6d9be}
+.bk-L{border-radius:6px 0 0 6px}.bk-R{border-radius:0 6px 6px 0}
+.bk-L::after,.bk-back::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(60,30,10,0) 60%,rgba(60,30,10,.3) 100%)}
+.bk-R::after,.bk-front::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(60,30,10,.36) 0,rgba(60,30,10,0) 15%)}
+.bk-gut{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-1px);background:rgba(50,25,8,.4);z-index:3;pointer-events:none}
+.bk-leaf{display:none;position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;z-index:5;pointer-events:none}
+.bk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 26px rgba(0,0,0,.35)}
+.bk-front{border-radius:0 6px 6px 0}.bk-back{transform:rotateY(180deg);border-radius:6px 0 0 6px}
+.bk-pgin{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(18px,3.6vh,34px) clamp(22px,3vw,36px) 16px;color:#3d2a24;z-index:1}
+.bk-L .bk-pgin,.bk-back .bk-pgin{padding-right:clamp(30px,4.2vw,46px)}.bk-R .bk-pgin,.bk-front .bk-pgin{padding-left:clamp(30px,4.2vw,46px)}
+.bk-head{font:500 11px "Fredoka",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#a98a73;text-align:center;padding-bottom:10px;border-bottom:1px solid rgba(120,80,50,.2)}
+.bk-text{margin:auto 0;font:400 clamp(16px,1.9vw,20px)/1.85 "Fredoka","Segoe UI",Arial,sans-serif;color:#3d2a24}
+.bk-text.read{color:#7a6556}
+.bk-w{opacity:0;animation:bkW .9s ease forwards}
+.bk-folio{text-align:center;font:500 13px "Fredoka",sans-serif;color:#a98a73}
+.bk-ded{align-items:center;justify-content:center;text-align:center;gap:8px}
+.bk-orn{font-size:26px;opacity:.9}.bk-dt{font:600 clamp(24px,3.2vw,34px) "Fredoka",sans-serif;color:#8c1f36}.bk-ds{font:400 15px "Fredoka",sans-serif;color:#8a6a58}
+.bk-beat{display:inline-block;font-size:30px;animation:bkBeat 1.4s ease-in-out infinite}
+.bk-curl{position:absolute;right:14px;bottom:17px;width:38px;height:38px;border-radius:0 0 6px 0;background:linear-gradient(135deg,rgba(0,0,0,0) 48%,#cdbb97 50%,#f8edd6 100%);box-shadow:-3px -3px 8px rgba(0,0,0,.14);pointer-events:none;z-index:6;transition:width .25s,height .25s}
+.book:hover .bk-curl{width:54px;height:54px}
+.bk-ribbon{position:absolute;left:calc(50% + 26px);bottom:-34px;width:14px;height:48px;background:linear-gradient(90deg,#9e1c35,#e0425d,#9e1c35);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.bk-nav{display:flex;align-items:center;gap:16px}
+.bk-nav .btn{margin:0;padding:8px 22px;font-size:22px}
+.bk-nav .btn:disabled{opacity:.35;cursor:default;transform:none}
+.bk-dots{display:flex;gap:8px}.bk-dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s}.bk-dots i.on{background:#ffd166;transform:scale(1.4)}
+.bk-x{position:fixed;top:14px;right:14px;z-index:3;border:1px solid rgba(255,255,255,.25);background:rgba(12,14,30,.6);color:#fff;border-radius:999px;width:38px;height:38px;font-size:16px;cursor:pointer}
+.bk-hint{font-size:13px;opacity:.75}
+@media (max-width:700px){.bk-L,.bk-gut,.bk-leaf{display:none!important}.bk-spread{grid-template-columns:1fr;height:min(62vh,500px)}.bk-R{border-radius:6px}.bk-R .bk-pgin{padding-left:26px}.bk-R.fade{animation:bkIn .4s ease}.bk-ribbon{left:calc(50% - 7px)}}
 </style>
 </head>
 <body>
 <canvas id="view"></canvas>
-<div id="hud" class="hidden"><div id="goals"><div class="step" id="step-tv"><div class="sico">📺</div><div><b>Music</b><small>Play the TV music</small></div><span class="chk">✓</span><span class="lock">🔒</span></div><div class="step" id="step-phone"><div class="sico">📱</div><div><b>Phone</b><small>Go to the phone</small></div><span class="chk">✓</span><span class="lock">🔒</span></div><div class="step" id="step-photo"><div class="sico">🖼️</div><div><b>Picture</b><small>Look at the pictures</small></div><span class="chk">✓</span><span class="lock">🔒</span></div><div class="step" id="step-gift"><div class="sico">🎁</div><div><b>Gift</b><small>Open your gift</small></div><span class="chk">✓</span><span class="lock">🔒</span></div><div class="step" id="step-cake"><div class="sico">🎂</div><div><b>Cake</b><small>Eat the cake</small></div><span class="chk">✓</span><span class="lock">🔒</span></div><div class="step" id="step-sky"><div class="sico">🎆</div><div><b>Window</b><small>Look outside</small></div><span class="chk">✓</span><span class="lock">🔒</span></div></div><div id="toast"></div><div id="hint"></div></div>
+<div id="hud" class="hidden"><div id="goals"><div class="step" id="step-tv"><div class="sico">📺</div><div><b>Music</b><small>Play the TV music</small></div><span class="chk">✓</span><span class="lock">🔒</span></div><div class="step" id="step-phone"><div class="sico">📱</div><div><b>Phone</b><small>Go to the phone</small></div><span class="chk">✓</span><span class="lock">🔒</span></div><div class="step" id="step-photo"><div class="sico">🖼️</div><div><b>Picture</b><small>Look at the pictures</small></div><span class="chk">✓</span><span class="lock">🔒</span></div><div class="step" id="step-book"><div class="sico">📖</div><div><b>Book</b><small>Read our story</small></div><span class="chk">✓</span><span class="lock">🔒</span></div><div class="step" id="step-gift"><div class="sico">🎁</div><div><b>Gift</b><small>Open your gift</small></div><span class="chk">✓</span><span class="lock">🔒</span></div><div class="step" id="step-cake"><div class="sico">🎂</div><div><b>Cake</b><small>Eat the cake</small></div><span class="chk">✓</span><span class="lock">🔒</span></div><div class="step" id="step-sky"><div class="sico">🎆</div><div><b>Window</b><small>Look outside</small></div><span class="chk">✓</span><span class="lock">🔒</span></div></div><div id="toast"></div><div id="hint"></div></div>
 <div id="cross" class="hidden"></div>
 <div id="prompt" class="hidden"></div>
 <div id="intro" class="screen"><div class="card center"><div style="font-size:34px">❄️</div><h1 id="introTitle"></h1><p id="introSub"></p><button class="btn" id="startBtn"></button></div></div>
@@ -123,15 +167,15 @@ kbd{display:inline-block;min-width:30px;padding:4px 9px;text-align:center;border
 <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk around the cottage</li>
 <li><kbd>Mouse</kbd> Look around (click the screen to capture the mouse)</li>
 <li><kbd>Shift</kbd> Hold to run 🏃‍♀️</li>
-<li><kbd>Space</kbd> Jump 🦘</li>
+<li><kbd>Space</kbd> Jump 🦘 · or skip any animation or song ⏭️</li>
 <li><kbd>E</kbd> / <kbd>Click</kbd> Open the glowing hearts</li>
 <li><kbd>Esc</kbd> Free your mouse any time</li>
 <li><kbd>M</kbd> Mute the music · <kbd>-</kbd> <kbd>+</kbd> Volume 🔊</li></ul>
-<p>Your missions, in order: play some <b>music</b> on the TV 📺🎵, read the <b>phone</b> 📱, look at the <b>pictures</b> 🖼️, open your <b>gift</b> 🎁, and finally a sweet surprise is waiting at the table 🎂</p>
+<p>Your missions, in order: play some <b>music</b> on the TV 📺🎵, read the <b>phone</b> 📱, look at the <b>pictures</b> 🖼️, read our little <b>book</b> 📖, open your <b>gift</b> 🎁, and finally a sweet surprise is waiting at the table 🎂</p>
 <button class="btn" id="enterBtn">Enter the cottage</button></div></div>
 <div id="panel" class="screen hidden"></div>
 <div id="confetti"></div>
-<div id="lids" class="hidden"><i id="lidT"></i><i id="lidB"></i></div>
+<div id="lids" class="hidden"><svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%"><path id="lidP" fill="#05060f" stroke="#05060f" stroke-width=".8" fill-rule="evenodd" d="M-20 -20H120V120H-20Z"/></svg></div>
 <div id="wakeSkip" class="hidden">Press Space to skip</div>
 <div id="volbox" class="hidden"><button id="muteBtn" type="button" aria-label="Mute">🔊</button><input id="volRange" type="range" min="0" max="100" value="70" aria-label="Volume"><span id="volPct">70%</span></div>
 <div id="error" class="screen hidden"><div class="card center"><h2>Can't show the 3D view</h2><p>Please open this page in Chrome, Edge or Firefox on a computer.</p><p id="errorDetail" style="font-size:12px;opacity:.6"></p></div></div>
@@ -168,9 +212,9 @@ var CFG = {
   giftTitle: "Happy Birthday, Aya 🎁",
   letterTitle: "HAAAPPPPYYYY BIRTHDAY MY BABYYY 🥳🥳 !!!",
   letter: [
-    "uk you have always been the best thing that ever happened to me and I'm so lucky to have you in my life... i love you so much more than anything and you mean the world to me 🌍💖 i will always love you and be by your side no matter what happens, and i promise to make you the happiest ever 🥹💞",
-    "I'm so happy to have you in my life and i love you so much... 💕",
-    "i hope this makes you as happy as you deserve 🎁✨ and always remember i will always be with you in the happiest moments, and i will hold on to you so hard in the hardest one, when staying is the hardest part... 🫂💗"
+    "My love, you are the truest thing I have ever known 💖 Real love isn’t only the sweet days, it is choosing each other again and again, on the easy mornings and on the heavy ones 🌅🫶 and I choose you, today, tomorrow, and every day after that ♾️💍",
+    "With you I learned that love is patience, honesty, laughter, and holding on tight when everything is shaking 🤲✨ You are my home, my peace, my best friend, and my favorite person in the whole world 🏡🌍💕",
+    "I promise to stand beside you in your happiest moments 🥳 and to hold on to you even harder in the hardest ones, when staying is the hardest part 🫂💗 I will keep loving you, keep learning you, and keep making you smile for the rest of my life 😊🌹 Happy birthday, my heart 🎂💘"
   ],
   giftChips: ["A big hug 🤗", "Lots of kisses 💋", "Dove cosmetics 🧴", "A lot of food 🍽️"],
   letterEnd: "With all my love, your lovely husband :) 💍💕",
@@ -375,6 +419,11 @@ function buildScene() {
   [2.56, 3.84].forEach(function (x) { [-1.54, -.06].forEach(function (z) { b(x, .4, z, .06, .8, .06, [.5, .34, .24]); }); });
   b(2.15, .45, -.8, .5, .06, .5, [.45, .3, .2]); b(1.92, .78, -.8, .06, .6, .5, [.45, .3, .2]);
   [1.95, 2.35].forEach(function (x) { [-1.02, -.58].forEach(function (z) { b(x, .21, z, .05, .42, .05, [.4, .27, .18]); }); });
+
+  // Little reading table with the storybook (mission: the book)
+  b(-1.5, .72, -2.45, .7, .05, .7, WOOD); [[-.28, -.28], [.28, -.28], [-.28, .28], [.28, .28]].forEach(function (q) { b(-1.5 + q[0], .35, -2.45 + q[1], .06, .7, .06, [.42, .28, .2]); });
+  b(-1.5, .815, -2.45, .56, .045, .4, [.75, .1, .27]); b(-1.5, .85, -2.45, .5, .03, .36, [.98, .95, .88]); b(-1.5, .875, -2.45, .5, .012, .36, [.9, .12, .3], .15); b(-1.5, .884, -2.45, .12, .006, .12, [1, .85, .35], .7);
+  b(-1.5, .012, -2.55, 1.1, .01, 1.5, [.62, .14, .26]);   // little rug under the armchair and the table
 
   // Pixel heart helper (side = thin on x, for left/right walls)
   function heart(x, y, z, c, col, e, side) {
@@ -693,6 +742,7 @@ var COLLIDERS = [
   { a: -3.75, b: -2.3, c: -1.95, d: -1.08 },         // gift pile
   { a: 2.4, b: 4, c: -4, d: -2.4 },                // tree back-right
   { a: -2, b: -1, c: -3.9, d: -2.95 },             // armchair
+  { a: -1.9, b: -1.1, c: -2.85, d: -2.05 },        // book table
   { a: 2.45, b: 3.95, c: -1.65, d: .05 },           // dining table
   { a: 1.85, b: 2.45, c: -1.1, d: -.5 },           // dining chair
   { a: -4.2, b: -3.5, c: -.15, d: 2.55 },          // TV cabinet
@@ -729,6 +779,7 @@ function drawDoor() {   // swinging leaf: every part is placed relative to the h
 var INTERACT = [
   { id: "phone", pos: [3.85, .7, 1.84], mk: [3.85, .98, 1.84], col: [1, .83, .4] },
   { id: "photo", pos: [1.55, 1.5, -4.1], mk: [1.55, 2.05, -4.05], col: [.65, .78, 1] },
+  { id: "book", pos: [-1.5, .9, -2.45], mk: [-1.5, 1.5, -2.45], col: [1, .6, .75] },
   { id: "gift", pos: [-3.1, .5, -1.5], mk: [-3.1, 1.25, -1.5], col: [1, .57, .71] },
   { id: "cake", pos: [3.2, 1.05, -.8], mk: [3.2, 1.95, -.8], col: [1, .85, .5] },
   { id: "sky", win: true, pos: [0, 1.9, 4.1], mk: [0, 2.95, 3.85], col: [1, .6, .85] },
@@ -852,10 +903,11 @@ function trs(o, x, y, z, sx, sy, sz, ry) {
 var canvas = $("view"), stage = "intro", panelOpen = false, seenPhone = false, seenPhoto = false;
 var locked = false, focus = null, keys = {}, player = { x: 0, y: 1.58, z: 3.2, yaw: 0, pitch: 0 };
 var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var seenPics = {};
+var readAnim = null, readOutAnim = null, readYaw = Math.PI, READ = { x: -1.5, y: 1.22, z: -3.3, pitch: -.38 };
+var seenPics = {}, seenBook = false, bookOpen = false, bookPage = 0, bookTimer = 0, bookBusy = false;
 function photosDone() { return seenPhoto && (CFG.pics || []).every(function (p, i) { return seenPics[i]; }); }
 function isPic(id) { return /^pic\d+$/.test(id); }
-function canOpenGift() { return seenPhone && photosDone(); }
+function canOpenGift() { return seenPhone && photosDone() && seenBook; }
 var seenTv = false, seenLetter = false, seenGifts = false, candlesLit = true, bites = 0, cakeEaten = false, cakeStep = 0, sitAnim = null, sitYaw = Math.PI / 2;
 var jumpH = 0, jumpV = 0;
 var moonLevel = 1, seenSky = false, sky = null, skyAnim = null, skyDone = false, fwN = 0, SKY_POS = { x: 0, y: 1.6, z: 3.25, pitch: .38 };
@@ -878,7 +930,7 @@ function giftHtml(view) {
   }
   return h + '</div></div>';
 }
-function activate(id) { if (id === "fwbtn") { toggleFireworks(); return; } if (/^bench\d+$/.test(id)) { startBench(+id.slice(5)); return; } if (id === "snowbtn") { startBattle(); return; } if (id === "door") { toggleDoor(); return; } if (id === "sky") { startSky(); return; } if (id === "cake") { if (cakeReady() && !cakeEaten) startSit(); } else openPanel(id); }
+function activate(id) { if (id === "book") { startBookSit(); return; } if (id === "fwbtn") { toggleFireworks(); return; } if (/^bench\d+$/.test(id)) { startBench(+id.slice(5)); return; } if (id === "snowbtn") { startBattle(); return; } if (id === "door") { toggleDoor(); return; } if (id === "sky") { startSky(); return; } if (id === "cake") { if (cakeReady() && !cakeEaten) startSit(); } else openPanel(id); }
 function setSitPrompt() {
   var t = cakeStep === -1 ? "🎶 A little song for you... 🎶" : cakeStep === .5 ? "Make a wish... 🌠" : cakeStep === 0 ? "Press E or click: blow out the candles 🕯️ and make a wish" : cakeStep === 1 ? "Press E or click: take a bite 🍰 (" + bites + "/3)" : cakeStep === 2 ? "Press E: stand up" : "";
   var big = cakeStep === 0;
@@ -891,6 +943,26 @@ function startSit() {
   sitYaw = player.yaw + d;
   sitAnim = { t: 0, x: player.x, y: player.y, z: player.z, yaw: player.yaw, pitch: player.pitch };
   stage = "sitting"; jumpH = 0; jumpV = 0; cakeStep = -1; setFocus(null); crossEl.classList.add("hidden"); setSitPrompt();
+}
+function skipSitIntro() {   // Space: skip the glide to the chair + the birthday song, or the candle-blowing
+  if (stage !== "sitting" || panelOpen) return;
+  if (cakeStep === -1) {
+    if (sitAnim) { sitAnim = null; player.x = SEAT.x; player.y = SEAT.y; player.z = SEAT.z; player.yaw = sitYaw; player.pitch = SEAT.pitch; }
+    birthdayActive = false; try { mixTick(); } catch (er) {}
+    cakeStep = 0; setSitPrompt();
+  } else if (cakeStep === .5 && blow && !blow.finished) finishBlow();
+}
+var skipEl = $("wakeSkip");
+function skipHint() {   // shows "Press Space to skip" during every skippable animation
+  if (stage === "waking") return;
+  var on = false;
+  if (!panelOpen) {
+    if (stage === "reading") on = !!(readAnim || readOutAnim);
+    else if (stage === "sitting") on = cakeStep === -1 || (cakeStep === .5 && !!blow && !blow.finished);
+    else if (stage === "sky") on = !!sky && !skyDone;
+    else if (stage === "bench") on = !!benchAnim;
+  }
+  skipEl.classList.toggle("hidden", !on);
 }
 function sitAction() {
   if (sitAnim || panelOpen) return;
@@ -931,13 +1003,14 @@ var placeholderURL = photoCanvas.toDataURL("image/png"), photoLoaded = false, ph
 $("introTitle").textContent = CFG.title; $("introSub").textContent = CFG.subtitle; $("startBtn").textContent = CFG.startLabel;
 var hintEl = $("hint"), promptEl = $("prompt"), crossEl = $("cross"), hudEl = $("hud"), panelEl = $("panel"), confettiEl = $("confetti");
 
-var STEP_IDS = ["tv", "phone", "photo", "gift", "cake", "sky"], stepPrev = {};
-var DONE_MSG = { tv: "📺 Music on! 🎶", phone: "📱 Message read! 💕", photo: "🖼️ Our memory 🥹💖", gift: "🎁 Gift opened! 🎉", cake: "🎂 Yummy! 🥳", sky: "🎆 Magic in the sky! 💖" };
-var UNLOCK_MSG = { phone: "📱 The phone is unlocked!", photo: "🖼️ The pictures are unlocked!", gift: "🎁 Your gift is unlocked!", cake: "🎂 The cake is waiting for you!", sky: "🎆 Look out of the big window!" };
+var STEP_IDS = ["tv", "phone", "photo", "book", "gift", "cake", "sky"], stepPrev = {};
+var DONE_MSG = { tv: "📺 Music on! 🎶", phone: "📱 Message read! 💕", photo: "🖼️ Our memory 🥹💖", book: "📖 Our story 💖", gift: "🎁 Gift opened! 🎉", cake: "🎂 Yummy! 🥳", sky: "🎆 Magic in the sky! 💖" };
+var UNLOCK_MSG = { phone: "📱 The phone is unlocked!", photo: "🖼️ The pictures are unlocked!", book: "📖 A little book is waiting for you!", gift: "🎁 Your gift is unlocked!", cake: "🎂 The cake is waiting for you!", sky: "🎆 Look out of the big window!" };
 function stepState(id) {
   if (id === "tv") return { done: seenTv, locked: false };
   if (id === "phone") return { done: seenPhone, locked: !seenTv };
   if (id === "photo") return { done: photosDone(), locked: !seenPhone };
+  if (id === "book") return { done: seenBook, locked: !(seenPhone && photosDone()) };
   if (id === "gift") return { done: seenLetter && seenGifts, locked: !canOpenGift() };
   if (id === "sky") return { done: seenSky, locked: !cakeEaten };
   return { done: cakeEaten, locked: !cakeReady() };
@@ -995,9 +1068,10 @@ function setFocus(v) {
   if (v === "fwbtn") { promptEl.textContent = gwOn ? "Press E or click: stop the fireworks \uD83C\uDF86" : "Press E or click: launch the fireworks \uD83C\uDF86\u2728"; return; }
   if (/^bench\d+$/.test(v)) { promptEl.textContent = "Press E or click: sit and watch the snowfall \u2744\uFE0F\uD83E\uDE91"; return; }
   if (v === "door") { promptEl.textContent = doorOpen ? "Press E or click: close the door 🚪" : "Press E or click: open the door 🚪"; return; }
+  if (v === "book") { promptEl.textContent = (seenPhone && photosDone()) ? "Press E or click: read the little book 📖" : "Locked: look at all the pictures first 🖼️"; return; }
   if (isPic(v)) { promptEl.textContent = seenPhone ? "Press E or click: look at the photo" : "Locked: read the phone message first 📱"; return; }
   promptEl.textContent = v === "tv" ? "Press E or click: turn on the TV 📺🎵" : v === "phone" ? (seenTv ? "Press E or click: read the message" : "Locked: play music on the TV first 📺") : v === "photo" ? (seenPhone ? "Press E or click: look at the photo" : "Locked: read the phone message first 📱") :
-    v === "gift" ? (canOpenGift() ? "Press E or click: open the gift" : "Locked: open the phone and look at the photos first") : (cakeReady() ? "Press E or click: sit and enjoy the cake 🎂" : "Locked: open the letter and the gifts first");
+    v === "gift" ? (canOpenGift() ? "Press E or click: open the gift" : "Locked: read the little book first 📖") : (cakeReady() ? "Press E or click: sit and enjoy the cake 🎂" : "Locked: open the letter and the gifts first");
 }
 function lockPointer() { try { var r = canvas.requestPointerLock(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
 
@@ -1178,6 +1252,7 @@ function openPanel(id) {
   if (id === "gift" && !canOpenGift()) return;
   if (id === "phone" && !seenTv) return;
   if (id === "photo" && !seenPhone) return;
+  if (id === "book" && !(seenPhone && photosDone())) return;
   if (isPic(id) && !seenPhone) return;
   if (document.pointerLockElement) document.exitPointerLock();
   panelOpen = true; keys = {}; setFocus(null);
@@ -1192,6 +1267,8 @@ function openPanel(id) {
   } else if (isPic(id)) {
     var pp = CFG.pics[+id.slice(3)]; seenPics[+id.slice(3)] = true;
     html = '<div style="display:grid;justify-items:center"><div class="polaroid ' + (PIC_SPOTS[+id.slice(3)].h > PIC_SPOTS[+id.slice(3)].w ? 'tall' : 'wide') + '" style="padding-bottom:14px"><div class="pimg"><img alt="" src="' + pp.img + '"><div class="ptxt">' + pp.text.replace(/\n/g, "<br>") + '</div></div></div>' + CLOSE + '</div>';
+  } else if (id === "book") {
+    html = bookHtml(); setTimeout(bookInit, 0);
   } else if (id === "gift") {
     html = giftHtml("menu"); launchConfetti(); giftStarted = true;
   } else if (id === "tv") {
@@ -1203,11 +1280,127 @@ function openPanel(id) {
   }
   panelEl.innerHTML = html; fixImgs(); panelEl.classList.remove("hidden"); hudEl.classList.add("hidden"); crossEl.classList.add("hidden");
 }
+
+/* ===== The storybook (mission between the pictures and the gift): a real open book, page by page ===== */
+var BOOK = [
+  { t: "There was a time when my world was very dark. 🌑 I was tired, I was lost, and I truly believed nothing would ever go right for me. 🥀" },
+  { t: "And then, from a screen far away, there was you. 💻✨ I didn’t know it yet, but that was the day my life began to change. 🌙💫" },
+  { t: "You listened when no one else did. 🎧 When I couldn’t hold on to myself, you held my hand. 🤝 You never let go. 🫂💞" },
+  { t: "You showed me a light I didn’t know existed. 🌅 You taught me what love is, and how to care. 💡💗" },
+  { t: "Because of you, I became a better person. 🌷 You built something good inside me, and now I want a future, and I want it with you. 🏡💍" },
+  { t: "I want to give you the world. 🌍 I want to make you smile the way you made me smile. 😊 You are the best thing that ever happened to me, Aya. Happy birthday, my love. 💖🎂" }
+];
+var BKGLOW = ["rgba(70,90,170,.30)", "rgba(90,100,190,.30)", "rgba(150,105,175,.32)", "rgba(235,125,145,.34)", "rgba(255,165,140,.36)", "rgba(255,214,140,.46)"];
+function bkNarrow() { return !!(window.matchMedia && window.matchMedia("(max-width:700px)").matches); }
+function bkWords(t, anim) { return t.split(" ").map(function (w, i) { return anim ? '<span class="bk-w" style="animation-delay:' + (.55 + i * .09).toFixed(2) + 's">' + w + '</span>' : '<span>' + w + '</span>'; }).join(" "); }
+function bkPage(i, anim, left) {
+  if (i < 0) return '<div class="bk-pgin bk-ded"><div class="bk-orn">💞</div><div class="bk-dt">Our Story</div><div class="bk-ds">for Aya, with all my love</div><div class="bk-orn" style="font-size:18px;letter-spacing:.4em;margin-top:10px">· · ·</div></div>';
+  return '<div class="bk-pgin"><div class="bk-head">Our Story</div><p class="bk-text' + (left ? ' read' : '') + '">' + bkWords(BOOK[i].t, anim) + '</p>' + (i === BOOK.length - 1 && !left ? '<div style="text-align:center;margin-bottom:6px"><span class="bk-beat">💖</span></div>' : '') + '<div class="bk-folio">' + (i + 1) + '</div></div>';
+}
+function bookHtml() {
+  return '<div class="bk-wrap"><div id="bkGlow"></div><div id="bkHearts"></div><div id="bkFront"></div><button class="bk-x" data-close aria-label="Close">✕</button>' +
+    '<div class="book" id="bk"><div class="bk-cover"><div class="bk-spread"><div class="bk-pg bk-L" id="bkL"></div><div class="bk-pg bk-R" id="bkR"></div><div class="bk-gut"></div>' +
+    '<div class="bk-leaf" id="bkLeaf"><div class="bk-face bk-front" id="bkF"></div><div class="bk-face bk-back" id="bkB"></div></div></div><div class="bk-curl" id="bkCurl"></div></div><div class="bk-ribbon"></div></div>' +
+    '<div class="bk-nav"><button class="btn" data-bk="prev" aria-label="Previous page">‹</button><div class="bk-dots" id="bkDots"></div><button class="btn" data-bk="next" aria-label="Next page">›</button></div><div id="bkEnd"></div><div class="bk-hint">Click the page to turn it 💕</div></div>';
+}
+function heartAt(x, y, n) {
+  var box = $("bkFront"); if (!box) return; var em = ["💖", "💕", "💗", "💞", "❤️", "✨"];
+  for (var i = 0; i < n; i++) {
+    var sp = document.createElement("span"); sp.className = "bkp"; sp.textContent = em[i % em.length]; sp.style.left = x + "px"; sp.style.top = y + "px"; sp.style.fontSize = (16 + Math.random() * 18) + "px";
+    sp.style.setProperty("--dx", ((Math.random() - .5) * 220).toFixed(0) + "px"); sp.style.setProperty("--dy", (-40 - Math.random() * 160).toFixed(0) + "px"); box.appendChild(sp);
+    (function (nd) { setTimeout(function () { if (nd.parentNode) nd.parentNode.removeChild(nd); }, 1300); })(sp);
+  }
+}
+function heartFloat() {
+  var box = $("bkHearts"); if (!box) return;
+  var em = bookPage === 0 ? ["🤍"] : bookPage < 3 ? ["💗", "🤍", "💕"] : ["💖", "💕", "💗", "💞", "❤️", "🌷", "✨"];
+  var n = bookPage < 3 ? 1 : 2;
+  for (var i = 0; i < n; i++) {
+    var sp = document.createElement("span"); sp.className = "bkh"; sp.textContent = em[Math.floor(Math.random() * em.length)];
+    sp.style.left = (Math.random() * 100) + "%"; sp.style.top = "100%"; sp.style.fontSize = (16 + Math.random() * 26) + "px";
+    sp.style.setProperty("--sx", ((Math.random() - .5) * 120).toFixed(0) + "px"); sp.style.animationDuration = (5 + Math.random() * 4) + "s"; if (bookPage === 0) sp.style.opacity = .5; box.appendChild(sp);
+    (function (nd, ms) { setTimeout(function () { if (nd.parentNode) nd.parentNode.removeChild(nd); }, ms); })(sp, 9500);
+  }
+}
+function bkAfter() {   // dots, buttons, the mood of the light, and the ending
+  var last = bookPage === BOOK.length - 1;
+  $("bkDots").innerHTML = BOOK.map(function (q, i) { return '<i' + (i === bookPage ? ' class="on"' : '') + '></i>'; }).join("");
+  panelEl.querySelector('[data-bk="prev"]').disabled = bookPage === 0; panelEl.querySelector('[data-bk="next"]').disabled = last;
+  $("bkGlow").style.background = "radial-gradient(ellipse at 50% 55%," + BKGLOW[bookPage] + ",rgba(0,0,0,0) 72%)";
+  $("bkCurl").style.display = last ? "none" : "block";
+  if (last) {
+    seenBook = true; $("bkEnd").innerHTML = '<button class="btn" style="margin-top:0" data-close>Back to the cottage 💖</button>';
+    setTimeout(function () { if (!bookOpen || bookPage !== BOOK.length - 1) return; launchConfetti(); var r = $("bkR").getBoundingClientRect(); heartAt(r.left + r.width / 2, r.top + r.height / 3, 30); }, 1400);
+  } else $("bkEnd").innerHTML = "";
+}
+function bkSet() { $("bkL").innerHTML = bkPage(bookPage - 1, false, true); $("bkR").innerHTML = bkPage(bookPage, true, false); bkAfter(); }
+function bookGo(d) {
+  if (bookBusy || !bookOpen) return; var n = clamp(bookPage + d, 0, BOOK.length - 1); if (n === bookPage) return;
+  if (reduced || bkNarrow()) {
+    bookPage = n; bkSet(); var R = $("bkR"); R.classList.remove("fade"); void R.offsetWidth; R.classList.add("fade"); return;
+  }
+  bookBusy = true; var leaf = $("bkLeaf"), F = $("bkF"), B = $("bkB"), L = $("bkL"), R2 = $("bkR");
+  function spin(from, to, done) {
+    leaf.style.transition = "none"; leaf.style.transform = "rotateY(" + from + "deg)"; leaf.style.display = "block"; void leaf.offsetWidth;
+    leaf.style.transition = "transform 1s cubic-bezier(.45,.05,.25,1)"; leaf.style.transform = "rotateY(" + to + "deg)";
+    setTimeout(function () { leaf.style.display = "none"; done(); bookBusy = false; bkAfter(); }, 1020);
+  }
+  if (d > 0) {   // the right page lifts, turns over the spine and lands on the left
+    F.innerHTML = bkPage(bookPage, false, false); B.innerHTML = bkPage(bookPage, false, true); bookPage = n; R2.innerHTML = bkPage(n, true, false);
+    spin(0, -180, function () { L.innerHTML = bkPage(n - 1, false, true); });
+  } else {   // the left page turns back onto the right
+    B.innerHTML = bkPage(n, false, true); F.innerHTML = bkPage(n, false, false); L.innerHTML = bkPage(n - 1, false, true); bookPage = n;
+    spin(-180, 0, function () { R2.innerHTML = bkPage(n, false, false); });
+  }
+}
+function bookInit() { bookOpen = true; bookPage = 0; bookBusy = false; bkSet(); clearInterval(bookTimer); bookTimer = setInterval(heartFloat, 650); }
+panelEl.addEventListener("click", function (e) {
+  if (!bookOpen) return; var t = e.target, a = t.closest ? t.closest("[data-bk]") : null;
+  if (a) { bookGo(a.getAttribute("data-bk") === "prev" ? -1 : 1); return; }
+  if (t.closest && t.closest("#bk")) {
+    var Lr = $("bkL").getBoundingClientRect();
+    if (!bkNarrow() && e.clientX < Lr.right) bookGo(-1); else if (bookPage < BOOK.length - 1) bookGo(1); else heartAt(e.clientX, e.clientY, 10);
+  }
+});
+window.addEventListener("keydown", function (e) {
+  if (!bookOpen) return; var k = e.key;
+  if (k === "ArrowRight" || k === "ArrowDown" || k === " " || k === "PageDown") { e.preventDefault(); if (!e.repeat) bookGo(1); }
+  else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") { e.preventDefault(); if (!e.repeat) bookGo(-1); }
+}, true);
+/* ===== Sitting in the armchair to read the book ===== */
+function startBookSit() {
+  if (stage !== "playing" || !(seenPhone && photosDone())) return;
+  var d = ((Math.PI - player.yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+  readYaw = player.yaw + d; readOutAnim = null;
+  readAnim = { t: 0, x: player.x, y: player.y, z: player.z, yaw: player.yaw, pitch: player.pitch };
+  stage = "reading"; keys = {}; jumpH = 0; jumpV = 0; cancelCharge(); setFocus(null);
+  crossEl.classList.add("hidden"); promptEl.classList.add("hidden"); promptEl.classList.remove("big");
+}
+function startReadOut() {
+  var tx = -1.5, tz = -1.7; if (hits(tx, tz)) { tx = -1.0; tz = -1.75; if (hits(tx, tz)) { tx = -2.1; tz = -1.75; } }
+  readOutAnim = { t: 0, x: player.x, y: player.y, z: player.z, tx: tx, tz: tz, p: player.pitch }; crossEl.classList.add("hidden");
+}
+function readUpdate(dt, tm) {
+  var A = readAnim, B = readOutAnim;
+  if (A) {   // walk to the chair, turn, lower herself down and look at the book
+    A.t = Math.min(1, A.t + dt / 1.9); var e = A.t * A.t * (3 - 2 * A.t), u = clamp((A.t - .4) / .6, 0, 1), ee = u * u * (3 - 2 * u);
+    player.x = A.x + (READ.x - A.x) * e; player.z = A.z + (READ.z - A.z) * e;
+    player.y = A.y + (READ.y - A.y) * ee + .05 * Math.sin(Math.PI * ee) - Math.sin(tm * 9) * .012 * (1 - ee) * (1 - A.t);
+    player.yaw = A.yaw + (readYaw - A.yaw) * e; player.pitch = A.pitch + (READ.pitch - A.pitch) * ee;
+    if (A.t >= 1) { readAnim = null; player.x = READ.x; player.z = READ.z; openPanel("book"); }
+  } else if (B) {   // stand up and step away from the chair
+    B.t = Math.min(1, B.t + dt / 1.2); var e2 = B.t * B.t * (3 - 2 * B.t), rise = clamp(B.t / .6, 0, 1), er = rise * rise * (3 - 2 * rise), wk = clamp((B.t - .3) / .7, 0, 1), ew = wk * wk * (3 - 2 * wk);
+    player.x = B.x + (B.tx - B.x) * ew; player.z = B.z + (B.tz - B.z) * ew; player.y = B.y + (1.58 - B.y) * er; player.pitch = B.p * (1 - e2); player.yaw = readYaw;
+    if (B.t >= 1) { readOutAnim = null; stage = "playing"; player.y = 1.58; player.pitch = 0; crossEl.classList.remove("hidden"); updateHud(); lockPointer(); }
+  } else player.y = READ.y + Math.sin(tm * 1.1) * .006;   // gentle breathing while she reads
+}
 function closePanel() {
   if (!panelOpen) return;
-  phoneOpen = false;
+  var bookWasOpen = bookOpen; phoneOpen = false; bookOpen = false; clearInterval(bookTimer);
+  var wasReading = stage === "reading" && bookWasOpen;
   tvOpen = false; panelOpen = false; panelEl.classList.add("hidden"); panelEl.innerHTML = ""; confettiEl.innerHTML = "";
   hudEl.classList.remove("hidden"); crossEl.classList.remove("hidden"); updateHud();
+  if (wasReading) startReadOut();
   if (stage === "sitting") { if (cakeStep === 3) cakeStep = 2; crossEl.classList.add("hidden"); setSitPrompt(); }
   lockPointer();
 }
@@ -1225,7 +1418,10 @@ function wkKey(t, k) {
   for (var i = 1; i < k.length; i++) if (t <= k[i][0]) { var a = k[i - 1], c = k[i], u = (t - a[0]) / (c[0] - a[0]); return a[1] + (c[1] - a[1]) * wkSm(u); }
   return k[k.length - 1][1];
 }
-function setLids(op) { var h = ((1 - op) * 51).toFixed(2) + "%"; $("lidT").style.height = h; $("lidB").style.height = h; }
+function setLids(op) {   // an almond-shaped eye opening: widest in the middle, pointed corners at the sides
+  op = clamp(op, 0, 1); var L = 8 - 105 * op * op, R = 100 - L, h = 120 * op, w = R - L, c1 = L + w * .2, c2 = L + w * .8;
+  $("lidP").setAttribute("d", "M-20 -20H120V120H-20Z M" + L.toFixed(2) + " 50C" + c1.toFixed(2) + " " + (50 - h).toFixed(2) + " " + c2.toFixed(2) + " " + (50 - h).toFixed(2) + " " + R.toFixed(2) + " 50C" + c2.toFixed(2) + " " + (50 + h).toFixed(2) + " " + c1.toFixed(2) + " " + (50 + h).toFixed(2) + " " + L.toFixed(2) + " 50Z");
+}
 function startWake() {
   if (reduced) { endWake(); return; }
   stage = "waking"; wake = { t: 0 }; keys = {};
@@ -1341,9 +1537,10 @@ canvas.addEventListener("click", function () {
 window.addEventListener("keydown", function (e) {
   var k = e.key.toLowerCase();
   if (panelOpen) { if (k === "e" || (k === "enter" && !(e.target && /^(BUTTON|INPUT)$/.test(e.target.tagName)))) closePanel(); return; }
-  if (stage === "bench") { if ((k === "e" || k === " ") && !e.repeat) { e.preventDefault(); standUp(); } return; }
-  if (stage === "sitting") { if (k === "e") sitAction(); return; }
-  if (stage === "sky") { if (k === "e" && skyDone) endSky(); return; }
+  if (stage === "bench") { if ((k === "e" || k === " ") && !e.repeat) { e.preventDefault(); if (benchAnim) benchAnim.t = 1; else standUp(); } return; }
+  if (stage === "sitting") { if (k === " ") { e.preventDefault(); if (!e.repeat) skipSitIntro(); } else if (k === "e") sitAction(); return; }
+  if (stage === "sky") { if (k === " ") { e.preventDefault(); if (!e.repeat) endSky(); } else if (k === "e" && skyDone) endSky(); return; }
+  if (stage === "reading") { if (k === " ") { e.preventDefault(); if (readAnim) readAnim.t = 1; else if (readOutAnim) readOutAnim.t = 1; } return; }
   if (stage === "waking") { if (k === " " || k === "enter" || k === "e") { e.preventDefault(); endWake(); } return; }
   if (stage !== "playing") return;
   if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", "shift", " "].indexOf(k) >= 0) { keys[k] = true; e.preventDefault(); }
@@ -2055,10 +2252,11 @@ function frame(ms) {
     }
   }
   else if (stage === "bench") { benchUpdate(dt, tm); }
+  else if (stage === "reading") { readUpdate(dt, tm); }
   else if (stage === "waking") { wakeUpdate(dt); }
   else if (stage === "sky") { skyUpdate(dt); }
   else if (!panelOpen) { updatePlayer(dt); setFocus(pick()); }
-  updateBalls(dt); updateEnemies(dt); gwUpdate(dt, tm);
+  updateBalls(dt); updateEnemies(dt); gwUpdate(dt, tm); skipHint();
   if (charging) { if (!canThrow()) cancelCharge(); else { var chHeld = performance.now() / 1000 - chargeStart; showChargeBar(chHeld > .12 ? Math.min(1, chHeld / CHARGE_FULL) : 0); } }
   if (stage === "playing" && !panelOpen && inGardenArea() && !snowHinted) { snowHinted = true; setTimeout(function () { showToast("Benches \uD83E\uDE91 let you sit and watch the snowfall, and the \uD83C\uDF86 button starts fireworks!"); }, 4600); showToast("Click or press F to throw a snowball. Hold to charge a heavy throw (longer range, one-shot kill)! \u2744\uFE0F"); }
   if (stage === "sitting" && !sitAnim && blow && !blow.finished) player.x = SEAT.x + leanAt(now);
@@ -2132,8 +2330,8 @@ function frame(ms) {
 
   bindGeo(heartM);
   INTERACT.forEach(function (o) {
-    if (stage === "sitting" || stage === "bench" || stage === "waking" || (o.id === "cake" && cakeEaten) || (o.id === "sky" && (!cakeEaten || stage === "sky"))) return;
-    var f = focus === o.id, lk = (o.id === "phone" && !seenTv) || (o.id === "photo" && !seenPhone) || (isPic(o.id) && !seenPhone) || (o.id === "gift" && !canOpenGift()) || (o.id === "cake" && !cakeReady()) || (o.id === "snowbtn" && snowBattleOn), mp = markerPose(o, tm, f);
+    if (stage === "sitting" || stage === "bench" || stage === "reading" || stage === "waking" || (o.id === "cake" && cakeEaten) || (o.id === "sky" && (!cakeEaten || stage === "sky"))) return;
+    var f = focus === o.id, lk = (o.id === "phone" && !seenTv) || (o.id === "photo" && !seenPhone) || (isPic(o.id) && !seenPhone) || (o.id === "book" && !(seenPhone && photosDone())) || (o.id === "gift" && !canOpenGift()) || (o.id === "cake" && !cakeReady()) || (o.id === "snowbtn" && snowBattleOn), mp = markerPose(o, tm, f);
     drawInst(inst(o.mk[0], mp.y, o.mk[2], mp.s, mp.s, mp.s, lk ? [.78, .62, .67] : o.col, f ? .85 : .45, mp.ry));
   });
   bindGeo(octa);
@@ -2184,7 +2382,7 @@ function frame(ms) {
   // Glow halos
   gl.useProgram(mainP); useAttribs(2); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.depthMask(false); bindGeo(octa);
   gl.uniform1f(MU.uBulb, 2); drawBatch(BATCH_HALO); gl.uniform1f(MU.uBulb, 0); bindGeo(octa);
-  bindGeo(heartH); INTERACT.forEach(function (o) { if (stage === "sitting" || stage === "bench" || stage === "waking" || (o.id === "cake" && cakeEaten) || (o.id === "sky" && (!cakeEaten || stage === "sky"))) return; var mp = markerPose(o, tm, focus === o.id), hs = mp.s * 1.9; drawInst(inst(o.mk[0], mp.y, o.mk[2], hs, hs, hs, o.col, 1, mp.ry), focus === o.id ? .22 : .12); }); bindGeo(octa);
+  bindGeo(heartH); INTERACT.forEach(function (o) { if (stage === "sitting" || stage === "bench" || stage === "reading" || stage === "waking" || (o.id === "cake" && cakeEaten) || (o.id === "sky" && (!cakeEaten || stage === "sky"))) return; var mp = markerPose(o, tm, focus === o.id), hs = mp.s * 1.9; drawInst(inst(o.mk[0], mp.y, o.mk[2], hs, hs, hs, o.col, 1, mp.ry), focus === o.id ? .22 : .12); }); bindGeo(octa);
   drawInst(inst(0, .38, -3.45, .5, .4, .3, [1, .5, .15], 1), .1 * fireI);
   if (!cakeEaten && bites === 0) {
     bindGeo(octa);
