@@ -17,7 +17,7 @@ var GBULBS = [0, .07, .14, .3, .4, .5, .58, .66, .75, .87].map(function (h) { re
 var ROOM = { hx: 4.2, hz: 4.2, h: 3.4 };
 var DOOR = { x: -4.2, z0: -1.18, z1: -.22 };   // front door on the left wall (hinge at z0, swings outward)
 var GARDEN = { x0: -22, x1: -4.5, z0: -11, z1: 11, fence: 1.6 };   // fenced garden outside the front door (trees, snowmen and lights around the edges, middle kept open and empty) (x0 = far fence, z0/z1 = side fences, fence = fence height)
-var PIC_SPOTS = [{ x: 3.3, y: 1.5, w: .41, h: .73 }, { x: 2.55, y: 1.85, w: .64, h: .36 }];   // extra pictures on the back wall, next to the fireplace sign: x = position along the wall, y = height; w/h = size of the picture itself (the frame is added around it)
+var PIC_SPOTS = [{ x: 3.3, y: 1.8, w: .41, h: .73 }, { x: 2.55, y: 2.15, w: .64, h: .36 }, { x: 2.55, y: 1.48, w: .5, h: .41, my: .95 }];   // extra pictures on the back wall, next to the fireplace sign: x = position along the wall, y = height; w/h = size of the picture itself (the frame is added around it)
 
 var SNOW = { x: -12.5, z: 0 }, snowman = { n: 0, t: [0, 0, 0], pend: 0, scarf: -1, hat: -1, hop: 9 }, snowmanDone = false, SNOW_I = null;   // the snowman she builds in the middle of the garden
 var SN_COLS = ["#e53946", "#4d8cff", "#34b36a", "#ff8fc0", "#ffd23f", "#a66bff"], SN_NAMES = ["Red", "Blue", "Green", "Pink", "Yellow", "Purple"];
@@ -400,7 +400,7 @@ function buildScene() {
   GLOWS.push({ x: -3.7, y: .92, z: 3.86, size: .95, c: [1, .82, .5], ph: .2 });   // soft golden glow around the letter
 
   // Photo frame (back wall)
-  b(1.55, 1.5, -4.135, .84, .6, .03, [.45, .3, .2]); b(1.55, 1.5, -4.115, .7, .46, .02, [.93, .86, .75]);
+  b(1.55, 1.8, -4.135, .84, .6, .03, [.45, .3, .2]); b(1.55, 1.8, -4.115, .7, .46, .02, [.93, .86, .75]);
   // Extra pictures: framed on the back wall, same wall as the first photo
   (CFG.pics || []).forEach(function (pc, i) { var sp = PIC_SPOTS[i]; if (!sp) return; b(sp.x, sp.y, -4.135, sp.w + .16, sp.h + .16, .03, [.45, .3, .2]); b(sp.x, sp.y, -4.115, sp.w + .04, sp.h + .04, .02, [.93, .86, .75]); });
 
@@ -1076,7 +1076,7 @@ function drawDoor() {   // swinging leaf: every part is placed relative to the h
 }
 var INTERACT = [
   { id: "phone", pos: [3.85, .7, 1.84], mk: [3.85, .98, 1.84], col: [1, .83, .4] },
-  { id: "photo", pos: [1.55, 1.5, -4.1], mk: [1.55, 2.05, -4.05], col: [.65, .78, 1] },
+  { id: "photo", pos: [1.55, 1.8, -4.1], mk: [1.55, 2.35, -4.05], col: [.65, .78, 1] },
   { id: "book", pos: [-1.5, .9, -2.45], mk: [-1.5, 1.5, -2.45], col: [1, .6, .75] },
   { id: "gift", pos: [-3.5, .5, 3.82], mk: [-3.5, 1.25, 3.82], col: [1, .57, .71] },
   { id: "cake", pos: [3.2, 1.05, -.8], mk: [3.2, 1.95, -.8], col: [1, .85, .5] },
@@ -1090,7 +1090,7 @@ BENCHES.forEach(function (B, i) { INTERACT.push({ id: "bench" + i, pos: [B.x, .7
 INTERACT.push({ id: "swing", pos: [SWING.x, .9, SWING.z], mk: [SWING.x, SWING.top + .85, SWING.z], col: [1, .7, .85] }); SWING_I = INTERACT[INTERACT.length - 1];
 INTERACT.push({ id: "snowman", pos: [SNOW.x, 1.1, SNOW.z], mk: [SNOW.x, 1.2, SNOW.z], col: [.7, .88, 1] }); SNOW_I = INTERACT[INTERACT.length - 1];
 function isG(id) { return id === "snowbtn" || id === "fwbtn" || id === "swing" || id === "snowman" || /^bench\d+$/.test(id); }   // things that live in the garden
-(CFG.pics || []).forEach(function (pc, i) { var sp = PIC_SPOTS[i]; if (sp) INTERACT.push({ id: "pic" + i, pos: [sp.x, sp.y, -4.1], mk: [sp.x, sp.y + sp.h / 2 + .4, -4.05], col: [.65, .78, 1] }); });
+(CFG.pics || []).forEach(function (pc, i) { var sp = PIC_SPOTS[i]; if (sp) INTERACT.push({ id: "pic" + i, pos: [sp.x, sp.y, -4.1], mk: [sp.x, sp.my !== undefined ? sp.my : sp.y + sp.h / 2 + .4, -4.05], col: [.65, .78, 1] }); });
 
 /* ===== Shaders ===== */
 var PREC = "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n";
@@ -3327,7 +3327,7 @@ function startCine(id) {
       [7.0, snowBestArc(), 0, 1.2],   // 1. the snowman she built: a calm moment first, then the camera drifts around it
       [5.0, [[0, -13.6, 1.0, 2.8, -19, 1.8, -.5], [1, -13.0, 2.3, 2.2, -19, 7.6, -.5]]],   // 2. the big tree: the view lifts up its lights to the star
       [4.8, houseShotKeys()],   // 3. the cottage and its door, glowing
-      [4.2, [[0, .4, 1.5, -.4, 1.55, 1.55, -4.1], [1, 1.25, 1.5, -.9, 3.2, 1.6, -4.1]], 1],   // 4. the pictures on the wall
+      [4.2, [[0, .4, 1.5, -.4, 1.55, 1.8, -4.1], [1, 1.25, 1.5, -.9, 3.2, 1.8, -4.1]], 1],   // 4. the pictures on the wall
       [4.0, [[0, .9, 1.3, .9, 3.2, 1.0, -.8], [1, 1.55, 1.3, .8, 3.2, 1.0, -.8]], 1],   // 5. the cake
       [4.2, [[0, -.3, 1.3, 1.3, -3.45, 1.0, 3.8], [1, -1.2, 1.25, 2.1, -3.4, 1.0, 3.9]], 1],   // 6. the gifts
       [5.4, [[0, SB[0], 1.9, SB[1], sx, 2.0, sz], [1, F[0], 1.58, F[1], sx, 1.0, sz]]]   // 7. the swing: she ends standing in front of it
@@ -3676,7 +3676,7 @@ function frame(ms) {
   if (photoDirty) { uploadPhoto(); photoDirty = false; }
   gl.useProgram(photoP); useAttribs(2); gl.bindBuffer(gl.ARRAY_BUFFER, photoBuf);
   gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
-  trs(pm, 1.55, 1.5, -4.103, .68, .44, 1, 0); mul(mvp, vp, pm); gl.uniformMatrix4fv(PU.uMVP, false, mvp);
+  trs(pm, 1.55, 1.8, -4.103, .68, .44, 1, 0); mul(mvp, vp, pm); gl.uniformMatrix4fv(PU.uMVP, false, mvp);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, photoTex); gl.uniform1i(PU.uTex, 0);
   var warm = .78 + .1 * fireI; gl.uniform3f(PU.uTint, warm, warm * .96, warm * .92); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   trs(pm, 0, 2.35, -4.103, 1.9, .95, 1, 0); mul(mvp, vp, pm); gl.uniformMatrix4fv(PU.uMVP, false, mvp);
@@ -3836,7 +3836,8 @@ $("enterBtn").addEventListener("click", function () { $("fsBtn").classList.remov
     d.addEventListener("touchend", end); d.addEventListener("touchcancel", end);
     return d;
   }
-  function reset() { setKeys({}); knob.style.transform = ""; sid = null; lookId = null; if (stickHome_) stickHome_(); if (runOn) { runOn = false; fire("keyup", "shift"); bRun.classList.remove("lit"); } }
+  function setRun(on) { if (runOn !== on) { runOn = on; fire(on ? "keydown" : "keyup", "shift"); } if (knob) knob.classList.toggle("run", on); }
+  function reset() { setKeys({}); knob.style.transform = ""; sid = null; lookId = null; if (stickHome_) stickHome_(); setRun(false); }
   function setup() {
     if (ready) return; ready = true;
     var sl = $("sensRange"), sp = $("sensPct");
@@ -3847,7 +3848,7 @@ $("enterBtn").addEventListener("click", function () { $("fsBtn").classList.remov
     var st = document.createElement("style");
     st.textContent = "#tc{position:fixed;inset:0;z-index:6;pointer-events:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;--b:clamp(62px,13vmin,92px)}#tc *{touch-action:none}#tc.off{display:none}" +
       "#tcStick{position:absolute;left:max(30px,calc(env(safe-area-inset-left,0px) + 24px));bottom:max(26px,9vh);width:min(34vmin,180px);height:min(34vmin,180px);border-radius:50%;background:rgba(12,14,30,.12);border:2px solid rgba(255,255,255,.32);pointer-events:none;opacity:.42;transition:opacity .15s}#tcStick.act{opacity:.9}" +
-      "#tcKnob{position:absolute;left:29%;top:29%;width:42%;height:42%;border-radius:50%;background:linear-gradient(135deg,rgba(255,226,154,.85),rgba(255,176,196,.85));box-shadow:0 3px 10px rgba(0,0,0,.3)}" +
+      "#tcKnob.run{box-shadow:0 0 0 4px rgba(255,214,102,.75),0 3px 10px rgba(0,0,0,.3)}#tcKnob{position:absolute;left:29%;top:29%;width:42%;height:42%;border-radius:50%;background:linear-gradient(135deg,rgba(255,226,154,.85),rgba(255,176,196,.85));box-shadow:0 3px 10px rgba(0,0,0,.3)}" +
       "#tcBtns{position:absolute;right:max(30px,calc(env(safe-area-inset-right,0px) + 24px));bottom:max(26px,9vh);display:flex;flex-direction:column;align-items:flex-end;gap:14px}#tcBtns .row{display:flex;gap:14px;align-items:flex-end}" +
       ".tcb{width:var(--b);height:var(--b);border-radius:50%;display:grid;place-items:center;font:600 calc(var(--b)*.34) Fredoka,sans-serif;color:#fff;background:rgba(12,14,30,.2);border:2px solid rgba(255,255,255,.42);text-shadow:0 1px 5px rgba(0,0,0,.65);opacity:.55;transition:opacity .12s,transform .12s;pointer-events:auto}" +
       ".tcb.big{width:calc(var(--b)*1.35);height:calc(var(--b)*1.35);font-size:calc(var(--b)*.55);color:#3a2230;text-shadow:none;background:linear-gradient(135deg,rgba(255,226,154,.62),rgba(255,176,196,.62));border-color:rgba(255,255,255,.85);opacity:.75}.tcb.on{transform:scale(.92);opacity:1;background:rgba(255,214,102,.6)}.tcb.lit{border-color:#ffd666;background:rgba(255,214,102,.4);opacity:.95}.tcb.hide{display:none}";
@@ -3857,9 +3858,11 @@ $("enterBtn").addEventListener("click", function () { $("fsBtn").classList.remov
     function upd(t) {
       var r = stick.getBoundingClientRect(), R = r.width / 2 * .9, dx = t.clientX - (r.left + r.width / 2), dy = t.clientY - (r.top + r.height / 2), d = Math.sqrt(dx * dx + dy * dy);
       if (d > R) { dx *= R / d; dy *= R / d; } knob.style.transform = "translate(" + dx + "px," + dy + "px)"; setKeys({ w: dy / R < -.3, s: dy / R > .3, a: dx / R < -.3, d: dx / R > .3 });
+      /* push the stick (almost) all the way forward = run; keep holding and you keep running until you ease off or let go */
+      if (dy / R < -.85) setRun(true); else if (dy / R > -.3) setRun(false);
     }
     var bx = document.createElement("div"), r1 = document.createElement("div"), r2 = document.createElement("div"); bx.id = "tcBtns"; r1.className = r2.className = "row"; bx.appendChild(r1); bx.appendChild(r2); tc.appendChild(bx);
-    bG = mkBtn(r1, "\uD83D\uDCA8", "g", "hide"); mkBtn(r1, "\u2744\uFE0F", "f", "", false, true); bRun = mkBtn(r1, "\uD83C\uDFC3", "shift", "", true); mkBtn(r2, "\u2B06", " "); mkBtn(r2, "\u270B", "e", "big");
+    bG = mkBtn(r1, "\uD83D\uDCA8", "g", "hide"); mkBtn(r1, "\u2744\uFE0F", "f", "", false, true); mkBtn(r2, "\u2B06", " "); mkBtn(r2, "\u270B", "e", "big");
     /* Floating stick: put a finger ANYWHERE on the left half of the screen and the stick appears under it; drag to walk.
        The right half looks around. Both can be used at the same time. */
     var sx0 = 0, sy0 = 0, st0 = 0, sm = 0;
@@ -3886,13 +3889,13 @@ $("enterBtn").addEventListener("click", function () { $("fsBtn").classList.remov
     function cEnd(e) {
       for (var i = 0; i < e.changedTouches.length; i++) {
         var t = e.changedTouches[i];
-        if (t.identifier === sid) { sid = null; knob.style.transform = ""; setKeys({}); stickHome(); if (e.type === "touchend" && sm < 12 && Date.now() - st0 < 350) tap(); }
+        if (t.identifier === sid) { sid = null; knob.style.transform = ""; setKeys({}); setRun(false); stickHome(); if (e.type === "touchend" && sm < 12 && Date.now() - st0 < 350) tap(); }
         else if (t.identifier === lookId) { lookId = null; if (e.type === "touchend" && lm < 12 && Date.now() - lt < 350) tap(); }
       }
     }
     canvas.addEventListener("touchend", cEnd); canvas.addEventListener("touchcancel", cEnd);
     var ul = document.querySelector("#tutorial .keys");
-    if (ul) ul.innerHTML = "<li>\uD83D\uDD79\uFE0F <b>Left half</b> Touch anywhere on the left side and drag to walk</li><li>\uD83D\uDC46 <b>Right half</b> Drag on the right side to look around</li><li>\u270B Point the little circle at a glowing heart, then tap <b>\u270B</b> (or tap the screen) to open it</li><li>\uD83C\uDFC3 Tap to turn running on or off \u00B7 \u2B06 jump, or skip any animation or song \u23ED\uFE0F</li><li>\uD83C\uDFA0 In the garden: \u270B sits on the big swing, \uD83D\uDCA8 pushes it, drag up to swing higher, \u270B gets off</li><li>\u2744\uFE0F Snowball fight: hold <b>\u2744\uFE0F</b> to charge, slide the same finger to aim, let go to throw</li><li>\u23F8\uFE0F The pause button is at the top right</li>";
+    if (ul) ul.innerHTML = "<li>\uD83D\uDD79\uFE0F <b>Left half</b> Touch anywhere on the left side and drag to walk</li><li>\uD83D\uDC46 <b>Right half</b> Drag on the right side to look around</li><li>\u270B Point the little circle at a glowing heart, then tap <b>\u270B</b> (or tap the screen) to open it</li><li>\uD83C\uDFC3 Push the stick all the way forward to run (keep holding to keep running) \u00B7 \u2B06 jump, or skip any animation or song \u23ED\uFE0F</li><li>\uD83C\uDFA0 In the garden: \u270B sits on the big swing, \uD83D\uDCA8 pushes it, drag up to swing higher, \u270B gets off</li><li>\u2744\uFE0F Snowball fight: hold <b>\u2744\uFE0F</b> to charge, slide the same finger to aim, let go to throw</li><li>\u23F8\uFE0F The pause button is at the top right</li>";
     function tx(t) {   // every keyboard / mouse hint becomes a touch hint (specific rewrites first, generic fallbacks last)
       return tx0(t).replace(/\bPress E\b/g, "Tap \u270B").replace(/\bpress E\b/g, "tap \u270B").replace(/\bPress Space\b/g, "Tap \u2B06").replace(/\bClick\b/g, "Tap").replace(/\bclick\b/g, "tap");
     }

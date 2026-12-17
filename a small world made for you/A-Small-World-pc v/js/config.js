@@ -19,7 +19,8 @@ var CFG = {
   photoText: "You look really lovely 💕 Happy birthday, my dear 🎂\nAnd always remember that I love you so much 💖",
   // More pictures on the back wall (either side of the fireplace sign). Add { img, text } here; each one gets its own frame and its own written text.
   pics: [{ img: PIC_DATA[0], text: "You will always be the prettiest girl ever in my eyes 🥹💖\nand the cutest puppy too 🐶✨" },
-    { img: PIC_DATA[1], text: "Always keep smiling, my pretty princess 👑😊\nThat smile really suits your face 💖✨" }],
+    { img: PIC_DATA[1], text: "Always keep smiling, my pretty princess 👑😊\nThat smile really suits your face 💖✨" },
+    { img: PIC_DATA[2], text: "I will always fall for those magical eyes of yours 😍✨\nthey are the prettiest thing I have ever seen 💖" }],
   giftTitle: "Happy Birthday, Aya 🎁",
   // Scratch cards (the "My Gifts" page, second screen). Add more cards here: { icon, title, text }
   giftCards: [
