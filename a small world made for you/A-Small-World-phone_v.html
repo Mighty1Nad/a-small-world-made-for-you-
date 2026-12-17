@@ -176,6 +176,11 @@ html.m-phone .pc-only{display:none!important}
 .modeSw{font-size:13px;opacity:.7;margin:16px 0 0}
 .modeSw a{cursor:pointer;text-decoration:underline;padding:6px 8px}
 html.m-pc .modeSw a[data-mode=pc],html.m-phone .modeSw a[data-mode=phone]{font-weight:700;text-decoration:none}
+/* No text selection anywhere: all game text behaves like plain game text (password input stays usable) */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text}
+img,svg,canvas{-webkit-user-drag:none;user-drag:none}
+::selection{background:transparent}
 html.m-phone,html.m-phone body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html.m-phone #view{touch-action:none}
 html.m-phone .screen{touch-action:pan-y;padding:12px}
