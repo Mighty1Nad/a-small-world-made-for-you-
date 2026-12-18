@@ -244,3 +244,74 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 input,textarea{-webkit-user-select:text;user-select:text}
 img,svg,canvas{-webkit-user-drag:none;user-drag:none}
 ::selection{background:transparent}
+
+/* ===== Phone mission: normal narrow phone, full screen height, back button beside it. Panels are fitted + centered by the game ===== */
+.screen.phoneP{align-items:flex-start}
+.screen.phoneP>*{margin:0 auto}
+.phoneRow{display:grid;justify-items:center}
+@media (orientation:landscape) and (max-height:560px){
+  html.m-phone .phoneRow{display:flex;align-items:center;justify-content:center;gap:18px}
+  html.m-phone .phoneRow .btn{margin:0;white-space:nowrap}
+  html.m-phone .card [style*="font-size:34px"]{font-size:24px!important;line-height:1}
+  html.m-phone .songs{grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  html.m-phone .song{padding:8px 12px;font-size:15px;gap:10px;border-radius:14px}
+  html.m-phone .song .sn{width:30px;height:30px;font-size:14px}
+  html.m-phone .song small{font-size:11px;margin-top:0}
+  html.m-phone .card .vol{margin-top:8px}
+}
+
+/* ===== Snowman + gifts + other cards: compact on short landscape phone screens, then fitted to the screen by the game ===== */
+@media (orientation:landscape) and (max-height:560px){
+  html.m-phone .card{padding:12px 18px}
+  html.m-phone .card h2{font-size:19px;margin:0 0 2px}
+  html.m-phone .card p{font-size:13.5px;margin:4px 0 0;line-height:1.35}
+  html.m-phone .card .btn{margin-top:8px;padding:8px 20px;font-size:15px}
+  html.m-phone .card .btn.big{padding:9px 20px}
+  html.m-phone .menu{gap:8px;margin-top:10px}
+  html.m-phone .card svg{width:auto;height:min(27vh,118px);margin:2px auto!important}
+  html.m-phone .card button[data-sn]{width:32px!important;height:32px!important;margin:3px 4px!important}
+  html.m-phone .card div[style*="margin:10px 0 2px"]{margin:3px 0 0!important}
+  html.m-phone .jar-lid{margin:8px auto 0;height:12px}
+  html.m-phone .jar{min-height:70px;padding:10px 10px 10px;gap:8px;border-radius:18px 18px 26px 26px}
+  html.m-phone .note{font-size:13px;padding:7px 10px}
+  html.m-phone .mem-reader{margin:10px auto 0;padding:9px 14px;max-height:30vh;overflow-y:auto}
+  html.m-phone .mem-reader h3{font-size:17px;margin:0 0 2px}
+  html.m-phone .mem-reader p{font-size:14px;line-height:1.4;margin:4px 0 0}
+  html.m-phone .spager{margin-top:8px}
+  html.m-phone .scard-in b{font-size:18px}
+  html.m-phone .snav{margin-top:8px}
+  html.m-phone .snav .btn{padding:5px 20px;font-size:17px}
+}
+
+/* ===== Gifts: choice screen (cards on the left, jar on the right) + a narrow jar with zig-zag notes ===== */
+.pick{display:flex;gap:16px;justify-content:center;margin-top:16px}
+.pickopt{flex:1 1 0;max-width:220px;display:grid;justify-items:center;gap:8px;padding:16px 10px 14px;border-radius:20px;cursor:pointer;color:#fff;font:600 17px "Fredoka",sans-serif;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);transition:transform .15s,background .15s;touch-action:manipulation}
+.pickopt:hover{transform:translateY(-3px);background:rgba(255,255,255,.14)}
+.pickopt svg{width:68px;height:68px}
+.pickopt span{opacity:.9}
+.jarrow{display:grid;justify-items:center}
+.jarcol{width:min(76%,240px)}
+.jarcol .jar-lid{width:46%}
+.jarcol .jar{flex-direction:column;flex-wrap:nowrap;align-content:normal;justify-content:flex-start;min-height:0;gap:12px;padding:18px 16px 24px;margin:0}
+.jarcol .note:nth-child(odd){align-self:flex-end}
+.jarcol .note:nth-child(even){align-self:flex-start}
+@media (orientation:landscape) and (max-height:560px){
+  html.m-phone .jarrow{display:flex;gap:14px;align-items:flex-start;justify-content:center}
+  html.m-phone .jarcol{flex:0 0 180px;width:180px}
+  html.m-phone .jarcol .jar{gap:7px;padding:10px 10px 14px}
+  html.m-phone .jarrow .mem-reader{flex:1;margin:8px 0 0;max-height:38vh}
+  html.m-phone .pick{gap:12px;margin-top:8px}
+  html.m-phone .pickopt{padding:9px 8px 8px;font-size:15px;border-radius:16px;gap:4px}
+  html.m-phone .pickopt svg{width:46px;height:46px}
+}
+
+/* ===== Phone: wall pictures nearly full screen, small plain caption at the bottom ===== */
+.picRow{display:grid;justify-items:center}
+html.m-phone .ptxt,html.m-phone .polaroid.tall .ptxt{font:500 clamp(12px,2.4vw,14px)/1.35 Roboto,"Segoe UI",Arial,sans-serif;padding:26px 10px 7px;text-shadow:0 1px 4px rgba(0,0,0,.75)}
+@media (orientation:landscape) and (max-height:560px){
+  html.m-phone .picRow{display:flex;align-items:center;justify-content:center;gap:12px}
+  html.m-phone .picRow .btn{margin:0;width:104px;padding:10px 8px;font-size:13px;line-height:1.2;white-space:normal}
+  html.m-phone .picRow .polaroid{padding:6px;border-radius:8px}
+  html.m-phone .picRow .polaroid img{aspect-ratio:var(--ar,1.52);object-fit:cover;height:auto;width:min(calc(100vw - 152px),calc((100dvh - 36px)*var(--ar,1.52)))}
+  html.m-phone #prompt.big.sky{bottom:calc(max(8px,2vh) + 38px + env(safe-area-inset-bottom,0px))}
+}

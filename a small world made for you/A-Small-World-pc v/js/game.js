@@ -1006,7 +1006,7 @@ function buildScene() {
   });
   // ===== Wall decoration upgrade: gallery + sconce above the armchair, neon heart + curtain lights over the bed, paper-diamond bunting =====
   function wframe(x, y, w, h, ic) { b(x, y, -4.135, w + .1, h + .1, .03, [.45, .3, .2]); b(x, y, -4.115, w, h, .02, [.95, .9, .82]); b(x, y, -4.1, w - .1, h - .1, .012, ic, .15); }
-  wframe(-2.15, 1.9, .3, .4, [1, .72, .8]); wframe(-1.6, 2.3, .46, .3, [.6, .8, 1]); wframe(-1.55, 1.65, .3, .3, [1, .88, .55]);
+  wframe(-2.15, 1.9, .3, .4, [1, .72, .8]); wframe(-2.15, 2.5, .46, .3, [.6, .8, 1]); wframe(-2.15, 1.35, .3, .3, [1, .88, .55]);   // a tidy column left of the big heart frame (no overlaps)
   heart(-2.15, 1.9, -4.09, .028, [1, .35, .5], .8, false);
   b(-2.5, 1.75, -4.12, .07, .22, .05, [.8, .6, .25], .2); b(-2.5, 1.62, -4.08, .1, .03, .1, [.8, .6, .25], .2); sph(-2.5, 1.92, -4.05, .11, .14, .11, [1, .85, .55], 1.2);
   GLOWS.push({ x: -2.5, y: 1.92, z: -4.0, size: .9, c: [1, .78, .45], ph: .5 });
@@ -1239,23 +1239,26 @@ var jumpH = 0, jumpV = 0;
 var moonLevel = 1, seenSky = false, sky = null, skyAnim = null, skyDone = false, fwN = 0, SKY_POS = { x: 0, y: 1.6, z: 3.25, pitch: .38 };
 var SEAT = { x: 2.0, y: 1.3, z: -.8, pitch: -.12 };
 function cakeReady() { return DEV_OPEN || (seenLetter && seenGifts); }
+var PICK_SVG_CARD = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M5 16H59V27A5 5 0 0 0 59 37V48H5V37A5 5 0 0 0 5 27Z" fill="#ffd9e2" stroke="#fff" stroke-width="2"/><line x1="43" y1="19" x2="43" y2="45" stroke="#c9667f" stroke-width="2" stroke-dasharray="3 3"/><polygon points="24,22 26.6,28.4 33.5,29 28.2,33.6 29.9,40.4 24,36.8 18.1,40.4 19.8,33.6 14.5,29 21.4,28.4" fill="#fff"/></svg>', PICK_SVG_JAR = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="8" rx="2.5" fill="#e9c98a"/><path d="M22 14H42V18Q50 21 50 31V50Q50 58 42 58H22Q14 58 14 50V31Q14 21 22 18Z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2"/><rect x="29" y="25" width="14" height="8" rx="1.5" fill="#fff0b3" transform="rotate(7 36 29)"/><rect x="21" y="35" width="14" height="8" rx="1.5" fill="#ffd9e2" transform="rotate(-8 28 39)"/><rect x="29" y="46" width="14" height="8" rx="1.5" fill="#c9ecd6" transform="rotate(5 36 50)"/></svg>';
 function giftHtml(view) {
   if (view === "letter") {
     seenLetter = true;
     return '<div class="wrap"><div class="letter"><h3>' + CFG.letterTitle + '</h3>' + CFG.letter.map(function (t) { return '<p>' + t + '</p>'; }).join("") + '<p>' + CFG.letterEnd + '</p><div style="text-align:center;margin-top:14px"><button class="btn" data-view="menu">Back to the menu</button></div></div></div>';
   }
   var h = '<div class="wrap"><div class="card center">';
-  if (view === "cards") {
+  if (view === "pick") {
+    h += '<h2>\uD83D\uDC9D Memories & Gifts</h2><p>Choose what you want to open</p><div class="pick"><button class="pickopt" type="button" data-view="cards">' + PICK_SVG_CARD + '<span>Gift cards</span></button><button class="pickopt" type="button" data-view="gifts">' + PICK_SVG_JAR + '<span>Memory jar</span></button></div><div class="menu"><button class="btn" data-view="menu" style="margin-top:0">Back to the menu</button></div>';
+  } else if (view === "cards") {
     seenGifts = true;
     h += '<h2>🎟️ Your gift cards</h2><p>Scratch the card with your finger or mouse ✨</p><div class="spager">' +
       CFG.giftCards.map(function (c, i) { return '<div class="scard' + (i === 0 ? ' cur' : '') + '" data-i="' + i + '"><div class="scard-in"><b>' + c.icon + ' ' + c.title + '</b><span>' + c.text + '</span></div><canvas class="scratch"></canvas></div>'; }).join("") +
       '</div><div class="snav"><button class="btn" type="button" data-card="-1" aria-label="Previous card">◀</button><span id="snavTxt"></span><button class="btn" type="button" data-card="1" aria-label="Next card">▶</button></div>' +
-      '<div class="menu"><button class="btn big" data-view="gifts">🫙 Back to the memory jar</button><button class="btn" data-view="menu" style="margin-top:0">Back to the menu</button></div>';
+      '<div class="menu"><button class="btn" data-view="pick" style="margin-top:0">Back</button></div>';
   } else if (view === "gifts") {
     seenGifts = true;
-    h += '<h2>🫙 Our memory jar</h2><p>Tap a note to open a memory 💌</p><div class="jar-lid"></div><div class="jar">' + CFG.memories.map(function (m, i) { return '<button class="note" type="button" data-note="' + i + '">' + m.icon + ' ' + m.title + '</button>'; }).join("") + '</div><div class="mem-reader" id="memReader"><p class="mem-hint">Pick a note from the jar 💝</p></div><div class="menu"><button class="btn big" data-view="cards">🎟️ Scratch your gift cards</button><button class="btn" data-view="menu" style="margin-top:0">Back to the menu</button></div>';
+    h += '<h2>🫙 Our memory jar</h2><p>Tap a note to open a memory 💌</p><div class="jarrow"><div class="jarcol"><div class="jar-lid"></div><div class="jar">' + CFG.memories.map(function (m, i) { return '<button class="note" type="button" data-note="' + i + '">' + m.icon + ' ' + m.title + '</button>'; }).join("") + '</div></div><div class="mem-reader" id="memReader"><p class="mem-hint">Pick a note from the jar 💝</p></div></div><div class="menu"><button class="btn" data-view="pick" style="margin-top:0">Back</button></div>';
   } else {
-    h += '<h2>' + CFG.giftTitle + '</h2><p>Choose what you want to open 💝</p><div class="menu"><button class="btn big" data-view="letter">💌 The Letter' + (seenLetter ? ' ✅' : '') + '</button><button class="btn big" data-view="gifts">💌 Memories & Gifts' + (seenGifts ? ' ✅' : '') + '</button></div>' + CLOSE;
+    h += '<h2>' + CFG.giftTitle + '</h2><p>Choose what you want to open 💝</p><div class="menu"><button class="btn big" data-view="letter">💌 The Letter' + (seenLetter ? ' ✅' : '') + '</button><button class="btn big" data-view="pick">💌 Memories & Gifts' + (seenGifts ? ' ✅' : '') + '</button></div>' + CLOSE;
   }
   return h + '</div></div>';
 }
@@ -1401,8 +1404,8 @@ function setFocus(v) {
   focus = v;
   if (!v || panelOpen) { promptEl.classList.add("hidden"); crossEl.classList.remove("on"); return; }
   crossEl.classList.add("on"); promptEl.classList.remove("hidden");
-  if (v === "sky") { promptEl.innerHTML = '<span class="ekey">E</span><span>Look at the sky 🎆<small>press E (or click)</small></span>'; promptEl.classList.add("big"); return; }
-  promptEl.classList.remove("big");
+  if (v === "sky") { promptEl.innerHTML = '<span class="ekey">E</span><span>Look at the sky 🎆<small>press E (or click)</small></span>'; promptEl.classList.add("big", "sky"); return; }
+  promptEl.classList.remove("big", "sky");
   if (v === "snowbtn") { promptEl.textContent = snowBattleOn ? "The snowmen are already here! \u26C4" : "Press E or click: call the snowmen \u26C4\u2744\uFE0F"; return; }
   if (v === "fwbtn") { promptEl.textContent = gwOn ? "Press E or click: stop the fireworks \uD83C\uDF86" : "Press E or click: launch the fireworks \uD83C\uDF86\u2728"; return; }
   if (v === "snowman") { promptEl.textContent = snowmanPrompt(); return; }
@@ -1623,14 +1626,14 @@ function openPanel(id) {
   var html = "";
   if (id === "phone") {
     seenPhone = true; phoneOpen = true;
-    html = '<div style="display:grid;justify-items:center"><div class="phone"><div class="ptop"><div class="avatar">♥</div><div><b>' + CFG.phoneName + '</b><small>online</small></div></div><div class="chat">' +
+    html = '<div class="phoneRow"><div class="phone"><div class="ptop"><div class="avatar">♥</div><div><b>' + CFG.phoneName + '</b><small>online</small></div></div><div class="chat">' +
       CFG.phoneMessages.map(function (m, i) { return '<div class="bubble" style="animation-delay:' + (0.3 + i).toFixed(1) + 's">' + m + "</div>"; }).join("") + "</div></div>" + CLOSE + "</div>";
   } else if (id === "photo") {
     seenPhoto = true;
-    html = '<div style="display:grid;justify-items:center"><div class="polaroid"' + (CFG.photoCaption ? '' : ' style="padding-bottom:14px"') + '><div class="pimg"><img alt="Aya" src="' + (photoLoaded ? CFG.photo : placeholderURL) + '"><div class="ptxt">' + CFG.photoText.replace(/\n/g, "<br>") + '</div></div>' + (CFG.photoCaption ? '<span>' + CFG.photoCaption + '</span>' : '') + '</div>' + CLOSE + '</div>';
+    html = '<div class="picRow"><div class="polaroid"' + (CFG.photoCaption ? '' : ' style="padding-bottom:14px"') + '><div class="pimg"><img alt="Aya" src="' + (photoLoaded ? CFG.photo : placeholderURL) + '"><div class="ptxt">' + CFG.photoText.replace(/\n/g, "<br>") + '</div></div>' + (CFG.photoCaption ? '<span>' + CFG.photoCaption + '</span>' : '') + '</div>' + CLOSE + '</div>';
   } else if (isPic(id)) {
     var pp = CFG.pics[+id.slice(3)]; seenPics[+id.slice(3)] = true;
-    html = '<div style="display:grid;justify-items:center"><div class="polaroid ' + (PIC_SPOTS[+id.slice(3)].h > PIC_SPOTS[+id.slice(3)].w ? 'tall' : 'wide') + '" style="padding-bottom:14px"><div class="pimg"><img alt="" src="' + pp.img + '"><div class="ptxt">' + pp.text.replace(/\n/g, "<br>") + '</div></div></div>' + CLOSE + '</div>';
+    html = '<div class="picRow"><div class="polaroid ' + (PIC_SPOTS[+id.slice(3)].h > PIC_SPOTS[+id.slice(3)].w ? 'tall' : 'wide') + '" style="padding-bottom:14px"><div class="pimg"><img alt="" style="--ar:' + (PIC_SPOTS[+id.slice(3)].w / PIC_SPOTS[+id.slice(3)].h).toFixed(3) + '" src="' + pp.img + '"><div class="ptxt">' + pp.text.replace(/\n/g, "<br>") + '</div></div></div>' + CLOSE + '</div>';
   } else if (id === "book") {
     html = bookHtml(); setTimeout(bookInit, 0);
   } else if (id === "gift") {
@@ -1645,7 +1648,31 @@ function openPanel(id) {
     html = '<div class="wrap"><div class="card center"><h2>' + CFG.finaleTitle + '</h2><p>' + CFG.finaleText + '</p>' + CLOSE + '</div></div>'; launchConfetti();
   }
   panelEl.innerHTML = html; panelEl.classList.remove("hidden"); hudEl.classList.add("hidden"); crossEl.classList.add("hidden");
+  panelEl.dataset.fit = (id === "phone" || id === "snowman" || id === "gift" || id === "tv") ? "1" : ""; fitPanel(); setTimeout(fitPanel, 60); setTimeout(fitPanel, 400);
 }
+/* the phone message, snowman and gift panels always fits the screen (shrinks when needed, never grows) and starts at the top */
+function fitPanel() {
+  var root = panelEl.firstElementChild; if (!root) return;
+  var on = panelEl.dataset.fit === "1" && !panelEl.querySelector(".letter") && !panelEl.classList.contains("hidden");
+  panelEl.classList.toggle("phoneP", on);
+  var ph = root.querySelector(".phone");
+  root.style.transform = ""; root.style.marginTop = ""; root.style.marginBottom = ""; if (ph) ph.style.minHeight = "";
+  if (!on) return;
+  panelEl.scrollTop = 0;
+  var cs = getComputedStyle(panelEl), mob = !!window.__PHONE;
+  var availH = panelEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), availW = panelEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  if (ph && mob) ph.style.minHeight = availH + "px";   // on a phone the message is a real phone: exactly as tall as the screen
+  var h = root.offsetHeight, w = root.offsetWidth; if (!(h > 0 && w > 0)) return;
+  var s = Math.max(.55, Math.min(availH / h, availW / w, (mob && !ph) ? 1.35 : 1));   // shrinks to fit; on a phone small panels also grow a little to use the screen
+  if (s > 1) s = 1 + (s - 1) * .9;
+  var vis = h * s, mt = (vis - h) / 2 + Math.max(0, (availH - vis) / 2), mb = (vis - h) / 2;   // centred on the screen
+  if (s !== 1) { root.style.transformOrigin = "center center"; root.style.transform = "scale(" + s.toFixed(3) + ")"; }
+  if (s !== 1 || mt > 0) { root.style.marginTop = mt + "px"; root.style.marginBottom = mb + "px"; }
+}
+var fitQueued = false;
+function fitSoon() { if (fitQueued) return; fitQueued = true; requestAnimationFrame(function () { fitQueued = false; fitPanel(); }); }
+window.addEventListener("resize", fitSoon);
+if (window.MutationObserver) new MutationObserver(function () { if (panelEl.dataset.fit === "1") fitSoon(); }).observe(panelEl, { childList: true, subtree: true, characterData: true });
 
 /* ===== The storybook (mission between the pictures and the gift): a real open book, page by page ===== */
 var BOOK = [
@@ -1764,7 +1791,7 @@ function closePanel() {
   if (!panelOpen) return;
   var bookWasOpen = bookOpen; phoneOpen = false; bookOpen = false; clearInterval(bookTimer);
   var wasReading = stage === "reading" && bookWasOpen;
-  tvOpen = false; panelOpen = false; panelEl.classList.add("hidden"); panelEl.innerHTML = ""; confettiEl.innerHTML = "";
+  tvOpen = false; panelOpen = false; panelEl.dataset.fit = ""; panelEl.classList.add("hidden"); panelEl.innerHTML = ""; confettiEl.innerHTML = "";
   hudEl.classList.remove("hidden"); crossEl.classList.remove("hidden"); updateHud();
   if (wasReading) startReadOut();
   if (stage === "sitting") { if (cakeStep === 3) cakeStep = 2; crossEl.classList.add("hidden"); setSitPrompt(); }
@@ -1774,7 +1801,7 @@ function closePanel() {
 panelEl.addEventListener("click", function (e) {
   var t = e.target; if (!t.hasAttribute) return;
   if (t.hasAttribute("data-close")) closePanel();
-  else if (t.hasAttribute("data-view")) { panelEl.innerHTML = giftHtml(t.getAttribute("data-view")); initScratch(); }
+  else if (t.hasAttribute("data-view")) { panelEl.innerHTML = giftHtml(t.getAttribute("data-view")); initScratch(); fitPanel(); setTimeout(fitPanel, 60); }
 });
 var scratchDone = {};   // cards she has already scratched (remembered while the game stays open)
 function prepCard(card) {
@@ -2116,7 +2143,7 @@ function pick() {
   });
   if (!best && (cakeEaten || DEV_OPEN) && fz > 1e-4) {   // the big front window
     var tw = (4.1 - player.z) / fz, qx = player.x + fx * tw, qy = player.y + fy * tw;
-    if (tw > 0 && tw < 4.2 && Math.abs(qx) < 1.5 && qy > .95 && qy < 2.75) best = "sky";
+    if (tw > 0 && tw < 1.7 && Math.abs(qx) < 1.5 && qy > .95 && qy < 2.75) best = "sky";   // only when you are right next to the window
   }
   return best;
 }
@@ -3856,10 +3883,10 @@ $("enterBtn").addEventListener("click", function () { $("fsBtn").classList.remov
     tc = document.createElement("div"); tc.id = "tc"; tc.className = "off"; document.body.appendChild(tc);
     stick = document.createElement("div"); stick.id = "tcStick"; knob = document.createElement("div"); knob.id = "tcKnob"; stick.appendChild(knob); tc.appendChild(stick);
     function upd(t) {
-      var r = stick.getBoundingClientRect(), R = r.width / 2 * .9, dx = t.clientX - (r.left + r.width / 2), dy = t.clientY - (r.top + r.height / 2), d = Math.sqrt(dx * dx + dy * dy);
+      var r = stick.getBoundingClientRect(), R = r.width / 2 * .9, dx = t.clientX - (r.left + r.width / 2), dy = t.clientY - (r.top + r.height / 2), d = Math.sqrt(dx * dx + dy * dy), rawDy = dy;
       if (d > R) { dx *= R / d; dy *= R / d; } knob.style.transform = "translate(" + dx + "px," + dy + "px)"; setKeys({ w: dy / R < -.3, s: dy / R > .3, a: dx / R < -.3, d: dx / R > .3 });
-      /* push the stick (almost) all the way forward = run; keep holding and you keep running until you ease off or let go */
-      if (dy / R < -.85) setRun(true); else if (dy / R > -.3) setRun(false);
+      /* walk with the stick; to run, keep holding forward and drag the finger far past the stick circle. Keep holding = keep running; pull back toward the middle or let go to stop */
+      if (rawDy < -R * 1.7) setRun(true); else if (rawDy > -R * .5) setRun(false);
     }
     var bx = document.createElement("div"), r1 = document.createElement("div"), r2 = document.createElement("div"); bx.id = "tcBtns"; r1.className = r2.className = "row"; bx.appendChild(r1); bx.appendChild(r2); tc.appendChild(bx);
     bG = mkBtn(r1, "\uD83D\uDCA8", "g", "hide"); mkBtn(r1, "\u2744\uFE0F", "f", "", false, true); mkBtn(r2, "\u2B06", " "); mkBtn(r2, "\u270B", "e", "big");
@@ -3895,7 +3922,7 @@ $("enterBtn").addEventListener("click", function () { $("fsBtn").classList.remov
     }
     canvas.addEventListener("touchend", cEnd); canvas.addEventListener("touchcancel", cEnd);
     var ul = document.querySelector("#tutorial .keys");
-    if (ul) ul.innerHTML = "<li>\uD83D\uDD79\uFE0F <b>Left half</b> Touch anywhere on the left side and drag to walk</li><li>\uD83D\uDC46 <b>Right half</b> Drag on the right side to look around</li><li>\u270B Point the little circle at a glowing heart, then tap <b>\u270B</b> (or tap the screen) to open it</li><li>\uD83C\uDFC3 Push the stick all the way forward to run (keep holding to keep running) \u00B7 \u2B06 jump, or skip any animation or song \u23ED\uFE0F</li><li>\uD83C\uDFA0 In the garden: \u270B sits on the big swing, \uD83D\uDCA8 pushes it, drag up to swing higher, \u270B gets off</li><li>\u2744\uFE0F Snowball fight: hold <b>\u2744\uFE0F</b> to charge, slide the same finger to aim, let go to throw</li><li>\u23F8\uFE0F The pause button is at the top right</li>";
+    if (ul) ul.innerHTML = "<li>\uD83D\uDD79\uFE0F <b>Left half</b> Touch anywhere on the left side and drag to walk</li><li>\uD83D\uDC46 <b>Right half</b> Drag on the right side to look around</li><li>\u270B Point the little circle at a glowing heart, then tap <b>\u270B</b> (or tap the screen) to open it</li><li>\uD83C\uDFC3 Walk forward, then keep holding and drag your finger far past the stick circle to run \u00B7 \u2B06 jump, or skip any animation or song \u23ED\uFE0F</li><li>\uD83C\uDFA0 In the garden: \u270B sits on the big swing, \uD83D\uDCA8 pushes it, drag up to swing higher, \u270B gets off</li><li>\u2744\uFE0F Snowball fight: hold <b>\u2744\uFE0F</b> to charge, slide the same finger to aim, let go to throw</li><li>\u23F8\uFE0F The pause button is at the top right</li>";
     function tx(t) {   // every keyboard / mouse hint becomes a touch hint (specific rewrites first, generic fallbacks last)
       return tx0(t).replace(/\bPress E\b/g, "Tap \u270B").replace(/\bpress E\b/g, "tap \u270B").replace(/\bPress Space\b/g, "Tap \u2B06").replace(/\bClick\b/g, "Tap").replace(/\bclick\b/g, "tap");
     }
